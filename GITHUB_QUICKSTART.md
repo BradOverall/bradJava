@@ -49,10 +49,32 @@ git branch -M main
 git push -u origin main
 ```
 
-**When prompted for password, use a Personal Access Token:**
-- Create token at: https://github.com/settings/tokens
-- Select scope: `repo` (full control)
-- Use token as password
+### 🔑 Authentication with Personal Access Token (PAT)
+
+**When prompted for password, you MUST use a Personal Access Token (NOT your GitHub password):**
+
+#### Create a new token:
+1. Go to: https://github.com/settings/tokens
+2. Click **"Generate new token"** → **"Generate new token (classic)"**
+3. Name: `bradJava-dev`
+4. Expiration: Choose your preference (recommend 90 days or No expiration for learning)
+5. **IMPORTANT:** Check the **`repo`** checkbox (gives full control of repositories)
+6. Scroll down and click **"Generate token"**
+7. **COPY THE TOKEN IMMEDIATELY** - you won't see it again!
+
+#### When pushing:
+- **Username:** `YOUR_USERNAME`
+- **Password:** Paste your token (it won't show while typing - this is normal)
+
+### 🔐 Alternative: Cache your credentials (recommended)
+
+```bash
+# Store credentials so you don't need to enter them every time
+git config --global credential.helper osxkeychain
+
+# Now push - you'll be prompted once, then it's saved
+git push -u origin main
+```
 
 ## ✅ Verify
 
